@@ -1,33 +1,24 @@
 require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
-const connectDB = require("./config/db");
+const connectDB = require("./config/db"); // Path to your db.js
+const menuRoutes = require("./routes/menuRoutes");
 
-// Initialize Express and Connect DB
 const app = express();
+
+// 1. Connect to Database
 connectDB();
 
-// Middleware
-app.use(
-  cors({
-    origin: process.env.CLIENT_URL || "http://localhost:3000", // Allow your Netlify URL
-    methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
-  }),
-);
-app.use(express.json()); // Essential for parsing POST/PUT request bodies
+// 2. Middleware
+app.use(cors());
+app.use(express.json());
 
-// Route Imports
-const menuRoutes = require("./routes/menuRoutes");
-const orderRoutes = require("./routes/orderRoutes");
-
-// Use Routes
+// 3. Routes
 app.use("/api/menu", menuRoutes);
-app.use("/api/orders", orderRoutes);
 
-// Health Check (Good practice for Render deployment)
-app.get("/", (req, res) => res.send("Eatoes API is running..."));
-
+// 4. THE MOST IMPORTANT PART: The Listener
 const PORT = process.env.PORT || 5000;
-app.listen(PORT, () =>
-  console.log(`Server running on port http://localhost:${PORT}`),
-);
+app.listen(PORT, () => {
+  console.log(`🚀 Server is officially running on http://localhost:${PORT}`);
+  console.log(`📡 Testing endpoint: http://localhost:${PORT}/api/menu`);
+});

@@ -21,3 +21,14 @@ exports.getMenuItems = async (req, res) => {
     res.status(500).json({ message: "Error fetching menu", error });
   }
 };
+// server/controllers/menuController.js
+
+exports.getMenuItems = async (req, res) => {
+  /* ... */
+};
+exports.createMenuItem = async (req, res) => {
+  /* ... */
+};
+exports.updateAvailability = async (req, res) => {
+  /* ... */
+};
